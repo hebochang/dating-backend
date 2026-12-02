@@ -1,0 +1,32 @@
+[submodule "dating-account"]
+	path = dating-account
+	url = https://github.com/hebochang/dating-account.git
+	branch = main
+[submodule "dating-interaction"]
+	path = dating-interaction
+	url = https://github.com/hebochang/dating-interaction.git
+	branch = main
+[submodule "dating-verification"]
+	path = dating-verification
+	url = https://github.com/hebochang/dating-verification.git
+	branch = main
+[submodule "dating-gateway"]
+	path = dating-gateway
+	url = https://github.com/hebochang/dating-gateway.git
+	branch = main
+[submodule "dating-workers"]
+	path = dating-workers
+	url = https://github.com/hebochang/dating-workers.git
+	branch = main
+[submodule "dating-shared"]
+	path = dating-shared
+	url = https://github.com/hebochang/dating-shared.git
+	branch = main
+[submodule "dating-platform"]
+	path = dating-platform
+	url = https://github.com/hebochang/dating-platform.git
+	branch = main
+[submodule "legacy/dating-app-server"]
+	path = legacy/dating-app-server
+	url = https://github.com/hebochang/dating-app-server.git
+	branch = main
