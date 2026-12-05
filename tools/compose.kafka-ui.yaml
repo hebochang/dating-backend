@@ -1,0 +1,37 @@
+name: dating-kafka-inspector
+services:
+  kafka-ui:
+    image: ghcr.io/kafbat/kafka-ui:v1.5.1
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:18085:8080"
+    networks:
+      - platform
+    volumes:
+      - ../dating-shared/proto:/protos:ro
+    environment:
+      SPRING_CONFIG_ADDITIONAL_LOCATION: file:/etc/kafbat/chat.yml
+    configs:
+      - source: chat
+        target: /etc/kafbat/chat.yml
+configs:
+  chat:
+    content: |
+      kafka:
+        clusters:
+          - name: dating-local
+            bootstrapServers: kafka:9092
+            readOnly: true
+            serde:
+              - name: ProtobufFile
+                topicValuesPattern: 'dating\.chat\.(commands|accepted|inbox)\.v1'
+                properties:
+                  protobufFilesDir: /protos
+                  protobufMessageNameByTopic:
+                    "dating.chat.commands.v1": dating.interaction.v1.ChatCommand
+                    "dating.chat.accepted.v1": dating.interaction.v1.ChatAccepted
+                    "dating.chat.inbox.v1": dating.common.v1.ChatMessage
+networks:
+  platform:
+    external: true
+    name: ${DATING_PLATFORM_NETWORK:-dating-app-server_platform}

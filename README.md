@@ -16,6 +16,10 @@
 
 ## 克隆并联调账号服务
 
+联调完整聊天功能时，在 `dating-platform` 目录运行 `bash deploy/local-stack.sh up`，再启动客户端。完整环境包含 Kafka、Cassandra、Redis、消息投递进程和 WebSocket 网关。端口与启动参数见客户端 README，部署和故障测试见 [部署手册](dating-platform/deploy/README.md)。
+
+从本仓库根目录运行 `go run tools/trace-chat.go -conversation <会话ID> -client <客户端消息ID>` 可追踪同一条消息在 Kafka 中的记录。[只读 Kafka 控制台](tools/compose.kafka-ui.yaml) 默认使用 `dating-app-server_platform` 网络，可通过 `DATING_PLATFORM_NETWORK` 指定实际网络。使用本地 `dating-app-dev` 环境时设为 `dating-app-dev_platform`。
+
 启动 Docker 后，在终端克隆总仓库并启动账号服务。
 
 ```sh

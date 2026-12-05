@@ -1,0 +1,27 @@
+services:
+  mysql:
+    image: mysql:8.4.13.1
+    restart: unless-stopped
+  app-api:
+    ports: !override
+      - '127.0.0.1:18080:8080'
+      - '127.0.0.1:18208:9091'
+  account-rpc:
+    environment:
+      LOCAL_MYSQL_ENABLED: 'true'
+    depends_on:
+      mysql:
+        condition: service_healthy
+  interaction-rpc:
+    environment:
+      LOCAL_MYSQL_ENABLED: 'true'
+    depends_on:
+      mysql:
+        condition: service_healthy
+  ws-gateway:
+    ports: !override
+      - '127.0.0.1:18082:8080'
+  apisix:
+    ports: !override
+      - '127.0.0.1:19080:9080'
+      - '127.0.0.1:9180:9180'
